@@ -1,0 +1,7 @@
+langgraph
+langgraph-checkpoint-sqlite
+langchain-groq
+langchain-core
+streamlit
+python-dotenv
+pydantic
