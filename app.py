@@ -8,7 +8,7 @@ from graph.workflow import graph
 
 st.set_page_config(
     page_title="AI Student Learning System",
-    page_icon="ðŸŽ“",
+    page_icon=None,
     layout="wide",
 )
 
@@ -59,7 +59,7 @@ def show_quiz_for_teacher(quiz):
     for i, q in enumerate(quiz, 1):
         st.markdown(f"**Q{i}. {fix_math(q['question'])}**")
         for key, text in q["options"].items():
-            mark = "  âœ…" if key == q["correct_answer"] else ""
+            mark = "  (correct answer)" if key == q["correct_answer"] else ""
             st.write(f"{key}) {fix_math(text)}{mark}")
         st.caption("Explanation: " + fix_math(q.get("explanation", "")))
         st.divider()
@@ -69,7 +69,7 @@ def show_report(values):
     report = values["final_report"]
     ev = report["evaluation"]
 
-    st.subheader("ðŸ“„ Final Learning Report")
+    st.subheader(" Final Learning Report")
     col1, col2 = st.columns(2)
     col1.metric("Score", f"{ev['score']} / {ev['total_questions']}")
     col2.metric("Percentage", f"{ev['percentage']:.0f}%")
@@ -95,7 +95,7 @@ def show_report(values):
 
 # ---------- Student page ----------
 def student_page():
-    st.header("ðŸ‘©â€ðŸŽ“ Student")
+    st.header(" Student")
     thread_id = st.session_state.get("thread_id")
 
     # Screen 1: input form
@@ -144,7 +144,7 @@ def student_page():
 
     st.caption("Your Session ID (teacher ko ye dein):")
     st.code(thread_id)
-    st.button("ðŸ”„ Refresh status")
+    st.button(" Refresh status")
 
     show_learning_material(values)
     st.divider()
@@ -156,7 +156,7 @@ def student_page():
 
     # 2. Quiz published: student attempts
     if values.get("quiz_published"):
-        st.subheader("ðŸ“ Quiz")
+        st.subheader(" Quiz")
         quiz = values["generated_quiz"]
 
         with st.form("quiz_form"):
@@ -194,7 +194,7 @@ def student_page():
     # 3. Waiting for teacher
     if is_paused(thread_id):
         st.warning(
-            f"â³ Quiz (attempt {values.get('quiz_attempts', 1)} of 3) is waiting for "
+            f" Quiz (attempt {values.get('quiz_attempts', 1)} of 3) is waiting for "
             "teacher approval. Ask the teacher to open the Teacher page, then press Refresh."
         )
         return
@@ -209,7 +209,7 @@ def student_page():
 
 # ---------- Teacher page ----------
 def teacher_page():
-    st.header("ðŸ‘¨â€ðŸ« Teacher / Admin")
+    st.header(" Teacher / Admin")
     thread_id = st.text_input(
         "Student Session ID", value=st.session_state.get("thread_id", "")
     ).strip()
@@ -238,7 +238,7 @@ def teacher_page():
     feedback = st.text_input("Feedback (needed if you reject)")
     col1, col2 = st.columns(2)
 
-    if col1.button("âœ… Approve quiz", type="primary"):
+    if col1.button(" Approve quiz", type="primary"):
         try:
             with st.spinner("Publishing quiz..."):
                 graph.invoke(
@@ -249,7 +249,7 @@ def teacher_page():
         except Exception as error:
             st.error(f"Error: {error}")
 
-    if col2.button("âŒ Reject quiz"):
+    if col2.button(" Reject quiz"):
         if not feedback.strip():
             st.warning("Please write feedback so the AI can improve the quiz.")
         else:
@@ -265,7 +265,7 @@ def teacher_page():
 
 
 # ---------- Main ----------
-st.title("ðŸŽ“ AI Student Learning & Exam Preparation System")
+st.title(" AI Student Learning & Exam Preparation System")
 
 role = st.sidebar.radio("Select role", ["Student", "Teacher"])
 
