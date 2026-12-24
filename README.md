@@ -24,7 +24,6 @@ Student input -> Supervisor -> Topic Analyzer -> Study Planner -> Explanation Ag
 | SQLite checkpointing | database/checkpoint.py |
 | 5 agents | agents/ |
 | Frontend | app.py |
-| Console demo | main.py |
 
 ## Setup
     python -m venv venv
@@ -38,7 +37,6 @@ Create a .env file with this line:
 ## Run
     streamlit run app.py
 
-Console version: python main.py
 
 ## Tests
     python -m pytest tests -q
